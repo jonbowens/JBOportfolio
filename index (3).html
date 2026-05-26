@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonathan Owens — Communications & AI Development</title>
+<meta name="description" content="Senior communications director who builds AI-powered web applications. Based in North Carolina.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0a1929;          /* deep navy, almost black */
+    --ink-soft: #1f3a5f;     /* navy */
+    --ink-quiet: #5a6f88;    /* muted blue-gray */
+    --ink-whisper: #8fa3bc;
+    --paper: #f4f6fa;        /* cool off-white with a hint of blue */
+    --paper-warm: #e8edf5;
+    --rule: #c8d3e0;
+    --accent: #4B9CD3;       /* Carolina blue */
+    --accent-deep: #2d7ab8;  /* deeper for hover/contrast */
+    --accent-soft: #7eb8de;  /* lighter for dark backgrounds */
+    --highlight: #d6e7f4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle paper grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.1 0 0 0 0 0.2 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 48px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 0;
+    background: rgba(244, 246, 250, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 100;
+  }
+  nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent-deep); }
+
+  /* ===== HERO / MASTHEAD ===== */
+  .masthead {
+    padding: 80px 0 100px;
+    border-bottom: 3px double var(--ink);
+    position: relative;
+  }
+  .masthead .meta-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-quiet);
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 60px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+  }
+  .masthead h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(64px, 10vw, 156px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin-bottom: 40px;
+    font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 144;
+  }
+  .masthead h1 .italic-word {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+    font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  }
+  .masthead h1 .amp {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink-quiet);
+    font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+    padding: 0 0.05em;
+  }
+  .masthead .lede {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.45;
+    max-width: 820px;
+    color: var(--ink-soft);
+    margin-top: 16px;
+    font-variation-settings: "opsz" 144;
+  }
+  .masthead .lede em {
+    color: var(--accent-deep);
+    font-style: italic;
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 60px;
+    margin-bottom: 80px;
+    align-items: start;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-quiet);
+    padding-top: 12px;
+    border-top: 2px solid var(--ink);
+    display: inline-block;
+    min-width: 120px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(44px, 5.5vw, 76px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-variation-settings: "SOFT" 30, "opsz" 144;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--accent-deep);
+    font-weight: 300;
+    font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 60px;
+  }
+  .about-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-quiet);
+    line-height: 2;
+  }
+  .about-meta dt {
+    color: var(--ink);
+    font-weight: 500;
+    margin-top: 16px;
+  }
+  .about-meta dt:first-child { margin-top: 0; }
+  .about-meta dd {
+    color: var(--ink-quiet);
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 13px;
+  }
+  .about-meta dd a {
+    color: var(--accent-deep);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .about-meta dd a:hover { border-bottom-color: var(--accent-deep); }
+  .about-body {
+    font-family: 'Fraunces', serif;
+    font-weight: 350;
+    font-size: 21px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    font-variation-settings: "opsz" 144;
+    max-width: 760px;
+  }
+  .about-body p { margin-bottom: 1.4em; }
+  .about-body p:first-child::first-letter {
+    font-family: 'Fraunces', serif;
+    font-size: 5.2em;
+    font-weight: 500;
+    float: left;
+    line-height: 0.85;
+    padding: 8px 14px 0 0;
+    color: var(--accent-deep);
+    font-variation-settings: "SOFT" 50, "WONK" 1, "opsz" 144;
+  }
+  .about-body em {
+    color: var(--ink);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .about-body strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .about-body a {
+    color: var(--accent-deep);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    transition: all 0.2s;
+  }
+  .about-body a:hover { background: var(--highlight); }
+
+  /* ===== PROJECTS ===== */
+  .projects-intro {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 350;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 760px;
+    margin-top: 20px;
+    font-variation-settings: "opsz" 144;
+  }
+  .project-group-header {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 60px;
+    padding: 48px 0 16px;
+    border-top: 2px solid var(--ink);
+    align-items: baseline;
+  }
+  .project-group-header:first-of-type { border-top: none; padding-top: 0; }
+  .project-group-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-quiet);
+  }
+  .project-group-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    font-variation-settings: "opsz" 144;
+  }
+  .project-group-title em {
+    font-style: italic;
+    color: var(--accent-deep);
+    font-weight: 400;
+    font-variation-settings: "WONK" 1, "opsz" 144;
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 60px;
+    padding: 48px 0;
+    border-top: 1px solid var(--rule);
+    position: relative;
+    transition: background 0.4s;
+  }
+  .project:hover {
+    background: linear-gradient(90deg, transparent 0%, rgba(75, 156, 211, 0.05) 50%, transparent 100%);
+  }
+  .project-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-quiet);
+    letter-spacing: 0.15em;
+  }
+  .project-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent-deep);
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+  }
+  .project-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    font-variation-settings: "SOFT" 50, "opsz" 144;
+  }
+  .project-title a {
+    color: var(--ink);
+    text-decoration: none;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-size: 0% 2px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.4s ease;
+    padding-bottom: 4px;
+  }
+  .project-title a:hover { background-size: 100% 2px; color: var(--accent-deep); }
+  .project-title a::after {
+    content: ' ↗';
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    color: var(--ink-quiet);
+    font-size: 0.6em;
+    vertical-align: super;
+    margin-left: 4px;
+  }
+  .project-url {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-quiet);
+    margin-bottom: 24px;
+    word-break: break-all;
+  }
+  .project-body {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    font-weight: 350;
+    font-variation-settings: "opsz" 144;
+  }
+  .project-body p { margin-bottom: 12px; }
+  .project-body .label {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    font-weight: 600;
+    margin-right: 8px;
+  }
+
+  /* ===== STACK ===== */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .stack-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--ink);
+    font-weight: 600;
+  }
+  .stack-col ul {
+    list-style: none;
+  }
+  .stack-col li {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 400;
+    font-variation-settings: "opsz" 144;
+  }
+  .stack-col li:last-child { border-bottom: none; }
+  .stack-col li span {
+    display: block;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 12px;
+    color: var(--ink-quiet);
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  /* ===== RESUME ===== */
+  .resume-grid {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 60px;
+  }
+  .resume-side {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 2;
+    color: var(--ink-quiet);
+  }
+  .resume-side h4 {
+    color: var(--ink);
+    margin-top: 24px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 6px;
+    font-size: 11px;
+  }
+  .resume-side h4:first-child { margin-top: 0; }
+  .resume-side ul { list-style: none; }
+  .resume-side li {
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-quiet);
+    padding: 4px 0;
+  }
+
+  .resume-main .role {
+    padding: 36px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .resume-main .role:first-child { border-top: 2px solid var(--ink); padding-top: 36px; }
+  .role-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .role-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 26px;
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 144;
+  }
+  .role-dates {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-quiet);
+    letter-spacing: 0.1em;
+  }
+  .role-org {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent-deep);
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-variation-settings: "WONK" 1, "opsz" 144;
+  }
+  .role-list { list-style: none; }
+  .role-list li {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    padding: 8px 0 8px 24px;
+    position: relative;
+    font-weight: 350;
+    font-variation-settings: "opsz" 144;
+  }
+  .role-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 17px;
+    width: 12px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .role-list .label {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-right: 8px;
+  }
+
+  .resume-download {
+    margin-top: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 16px 28px;
+    border: 1px solid var(--ink);
+    transition: all 0.3s;
+    font-weight: 500;
+  }
+  .resume-download:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .resume-download .arrow { transition: transform 0.3s; }
+  .resume-download:hover .arrow { transform: translateX(4px); }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    padding: 140px 0;
+    border-bottom: none;
+    background: var(--ink);
+    color: var(--paper);
+    margin: 0 -48px;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+  #contact .container { max-width: 1240px; }
+  #contact .section-num { color: var(--paper-warm); border-color: var(--paper-warm); }
+  #contact .section-title { color: var(--paper); }
+  #contact .section-title em { color: var(--accent); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+  }
+  .contact-lede {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 26px;
+    line-height: 1.45;
+    color: var(--paper);
+    font-variation-settings: "opsz" 144;
+  }
+  .contact-lede em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .contact-methods { list-style: none; }
+  .contact-methods li {
+    border-top: 1px solid rgba(244, 246, 250, 0.15);
+    padding: 28px 0;
+  }
+  .contact-methods li:last-child { border-bottom: 1px solid rgba(244, 246, 250, 0.15); }
+  .contact-methods a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--paper);
+    text-decoration: none;
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 400;
+    transition: all 0.3s;
+    font-variation-settings: "opsz" 144;
+  }
+  .contact-methods a:hover {
+    color: var(--accent);
+    padding-left: 12px;
+  }
+  .contact-methods .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-whisper);
+    font-weight: 500;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    color: var(--paper-warm);
+    padding: 32px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    border-top: 1px solid rgba(244, 246, 250, 0.1);
+  }
+  footer .container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer .colophon { color: var(--ink-whisper); }
+  footer .colophon span { color: var(--accent); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .masthead h1 { animation: fadeUp 1s ease 0.1s both; }
+  .masthead .lede { animation: fadeUp 1s ease 0.3s both; }
+  .masthead .meta-line { animation: fadeUp 0.8s ease 0s both; }
+
+  @media (max-width: 860px) {
+    .container { padding: 0 24px; }
+    nav { padding: 18px 0; }
+    nav .container { flex-wrap: wrap; gap: 10px; }
+    .nav-logo { font-size: 18px; }
+    .nav-links { gap: 16px; font-size: 10px; letter-spacing: 0.1em; }
+    .masthead { padding: 50px 0 70px; }
+    .masthead .meta-line { flex-wrap: wrap; gap: 8px; font-size: 10px; }
+    section { padding: 70px 0; }
+    .section-header,
+    .about-grid,
+    .project-group-header,
+    .project,
+    .resume-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .stack-grid { grid-template-columns: 1fr; gap: 32px; }
+    .about-body { font-size: 18px; }
+    .about-body p:first-child::first-letter { font-size: 4em; }
+    .project-body { font-size: 16px; }
+    .role-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .resume-side { font-size: 10px; }
+    #contact {
+      margin: 0 -24px;
+      padding: 80px 24px;
+    }
+    .contact-methods a { font-size: 18px; flex-wrap: wrap; gap: 4px; }
+    .contact-methods a:hover { padding-left: 0; }
+    footer .container { padding: 0 24px; }
+  }
+
+  @media (max-width: 480px) {
+    .nav-links { gap: 12px; font-size: 9px; }
+    .nav-links li:first-child { display: none; }
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-logo">Jonathan Owens<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="masthead">
+  <div class="container">
+    <div class="meta-line">
+      <span>Vol. I — No. 01</span>
+      <span>Communications & AI Development</span>
+      <span>Sanford, North Carolina</span>
+    </div>
+    <h1>Words<span class="amp">&</span><br><span class="italic-word">working</span> software.</h1>
+    <p class="lede">
+      Senior communications director with twenty-plus years in media relations and editorial leadership — and a recent practice of building <em>production web applications solo</em>, using AI as a development partner.
+    </p>
+  </div>
+</header>
+
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">§ 01 — About</div>
+      <h2 class="section-title">A <em>communicator</em><br>who ships.</h2>
+    </div>
+    <div class="about-grid">
+      <dl class="about-meta">
+        <dt>Based in</dt>
+        <dd>Sanford, NC</dd>
+        <dt>Currently</dt>
+        <dd>Director of Communications, SEANC</dd>
+        <dt>Tenure</dt>
+        <dd>2011 — Present</dd>
+        <dt>Education</dt>
+        <dd>BA Political Science, UNC-Chapel Hill</dd>
+        <dt>Background</dt>
+        <dd>Reporter & editor, The Sanford Herald (2004–2011)</dd>
+        <dt>Building</dt>
+        <dd><a href="https://opstride.net/" target="_blank" rel="noopener">OpsStride</a> — independent practice</dd>
+      </dl>
+      <div class="about-body">
+        <p>
+          I came up in newspapers — reporter through editor at <em>The Sanford Herald</em>, helping guide the paper to its first General Excellence award and winning 34 of my own along the way. For the past <strong>15 years</strong> I've run communications for the State Employees Association of North Carolina, a 50,000-member statewide organization where I serve as primary spokesperson, manage crisis communications, place stories, and lead a team of four across print, digital, and events.
+        </p>
+        <p>
+          What's changed recently is the second half of the job. Over the past two years I've designed and built a series of <strong>production web applications</strong> — solo, using Claude as a development partner — to solve problems that would otherwise require vendor engagements or staff hours we don't have. A counter-dashboard reshaping coverage of a contested policy debate. A portal serving 75 board members. The site for my family's <a href="https://owenspottery1895.com/" target="_blank" rel="noopener">130-year-old pottery shop</a>. A tourist trail tool for the potters of Seagrove. Tools that pay for themselves the day they ship.
+        </p>
+        <p>
+          I'm not a software engineer. I'm a communicator who learned to define problems precisely enough that an AI can help me build the solution. <em>That distinction matters</em>, and it's the one I'd most want a hiring manager to understand. I'm slowly building this practice out under my own shingle at <a href="https://opstride.net/" target="_blank" rel="noopener">OpsStride</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">§ 02 — Selected Work</div>
+      <div>
+        <h2 class="section-title">AI tools, <em>built</em> solo.</h2>
+        <p class="projects-intro">
+          Every application below was designed, built, and deployed solo — while serving full-time as Communications Director. Grouped by audience: statewide association, external clients, and my own independent practice.
+        </p>
+      </div>
+    </div>
+
+    <!-- GROUP 1: SEANC -->
+    <div class="project-group-header">
+      <div class="project-group-label">Group A</div>
+      <div class="project-group-title">For <em>SEANC</em> — 50,000-member statewide association</div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="project-num">01</div>
+        <div class="project-tag">Strategic Comms</div>
+      </div>
+      <div>
+        <h3 class="project-title"><a href="https://jobsdata.seanc.org/" target="_blank" rel="noopener">Vacant Jobs Dashboard</a></h3>
+        <div class="project-url">jobsdata.seanc.org</div>
+        <div class="project-body">
+          <p><span class="label">Problem</span>State legislators were citing the State Auditor's vacancy report to justify cutting jobs — and the auditor's own dashboard amplified the message.</p>
+          <p><span class="label">Solution</span>A counter-dashboard that reframes the same data: the vacancy crisis is a pay crisis. State government cannot fill positions because compensation has not kept pace.</p>
+          <p><span class="label">Outcome</span>The launch generated coverage in NC Newsline, Salisbury Post, Carolina Journal and other outlets, shifting framing during active budget negotiations.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="project-num">02</div>
+        <div class="project-tag">Internal Tool</div>
+      </div>
+      <div>
+        <h3 class="project-title"><a href="https://board.seanc.org/" target="_blank" rel="noopener">Board of Governors Portal</a></h3>
+        <div class="project-url">board.seanc.org</div>
+        <div class="project-body">
+          <p><span class="label">Problem</span>75 board members needed a single source for meeting materials, governing documents, forms, and communication — scattered across email and shared drives.</p>
+          <p><span class="label">Solution</span>A unified portal with directory, meeting calendar with pre- and post-meeting packets and The Spotlight, full document library, district page change requests, feedback forms, RSVP system for annual meetings, and a flier-builder.</p>
+          <p><span class="label">Outcome</span>Replaced multiple parallel workflows with one site.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="project-num">03</div>
+        <div class="project-tag">Member Advocacy</div>
+      </div>
+      <div>
+        <h3 class="project-title"><a href="https://lobbyday.seanc.org/" target="_blank" rel="noopener">Lobby Day & Action Tool</a></h3>
+        <div class="project-url">lobbyday.seanc.org &nbsp;·&nbsp; action.seanc.org</div>
+        <div class="project-body">
+          <p><span class="label">Problem</span>Members needed a frictionless way to register for Lobby Day and contact their legislators directly — without staff handling each request manually.</p>
+          <p><span class="label">Solution</span>A registration and information hub for Lobby Day, plus a standalone Action page that lets members find and message their legislators in a few clicks.</p>
+          <p><span class="label">Outcome</span>A self-service pipeline from event interest to direct legislative contact.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="project-num">04</div>
+        <div class="project-tag">Audience Engagement</div>
+      </div>
+      <div>
+        <h3 class="project-title"><a href="https://retirees.seanc.org/" target="_blank" rel="noopener">Retiree Resources Hub</a></h3>
+        <div class="project-url">retirees.seanc.org</div>
+        <div class="project-body">
+          <p><span class="label">Problem</span>Retired state employees are a distinct constituency with their own issues — chiefly the lack of a cost-of-living adjustment for nearly a decade — but no dedicated space to engage them.</p>
+          <p><span class="label">Solution</span>A retiree-focused site explaining the COLA fight, hosting the weekly Scoop and quarterly Retiree Report, surfacing the podcast and Retiree Forums, and providing a direct question form.</p>
+          <p><span class="label">Outcome</span>Engagement tool and recruitment funnel in one site.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="project-num">05</div>
+        <div class="project-tag">Events</div>
+      </div>
+      <div>
+        <h3 class="project-title"><a href="https://convention.seanc.org/" target="_blank" rel="noopener">2026 Convention Website</a></h3>
+        <div class="project-url">convention.seanc.org</div>
+        <div class="project-body">
+          <p><span class="label">Problem</span>Annual convention required a destination site with registration, schedule, and historical context — typically a costly outside contract or staff-heavy build.</p>
+          <p><span class="label">Solution</span>A full event site with registration forms, schedule, photo galleries from past conventions, and event information.</p>
+          <p><span class="label">Outcome</span>Delivered at a fraction of vendor cost and timeline.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="project-num">06</div>
+        <div class="project-tag">Utility</div>
+      </div>
+      <div>
+        <h3 class="project-title"><a href="https://www.seanc.org/annual-district-meetings" target="_blank" rel="noopener">Annual Meetings Lookup</a></h3>
+        <div class="project-url">seanc.org/annual-district-meetings</div>
+        <div class="project-body">
+          <p><span class="label">Problem</span>Members had to call or email staff to find their district meeting — a recurring drain on the team during meeting season.</p>
+          <p><span class="label">Solution</span>A lookup tool embedded in the existing seanc.org page that lets members find their meeting and RSVP directly.</p>
+          <p><span class="label">Outcome</span>Eliminated a predictable seasonal support burden.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 2: External clients -->
+    <div class="project-group-header">
+      <div class="project-group-label">Group B</div>
+      <div class="project-group-title">For <em>others</em> — family business & community tourism</div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="project-num">07</div>
+        <div class="project-tag">Small Business</div>
+      </div>
+      <div>
+        <h3 class="project-title"><a href="https://owenspottery1895.com/" target="_blank" rel="noopener">Owens Pottery</a></h3>
+        <div class="project-url">owenspottery1895.com</div>
+        <div class="project-body">
+          <p><span class="label">Problem</span>A 130-year-old family pottery shop with deep regional reputation but no modern web presence — losing visibility to younger, internet-native competitors.</p>
+          <p><span class="label">Solution</span>A site that honors the shop's history while making the work, the story, and the visit information accessible to a contemporary audience.</p>
+          <p><span class="label">Outcome</span>Brought a multi-generational family business onto the modern web without losing the texture that makes it worth visiting in the first place.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="project-num">08</div>
+        <div class="project-tag">Community Tourism</div>
+      </div>
+      <div>
+        <h3 class="project-title"><a href="https://seagrovepotterytrail.com/" target="_blank" rel="noopener">Seagrove Pottery Trail</a></h3>
+        <div class="project-url">seagrovepotterytrail.com</div>
+        <div class="project-body">
+          <p><span class="label">Problem</span>Seagrove is one of the most concentrated pottery communities in America, but tourists arriving in town had no good way to find and navigate between the dozens of working potteries.</p>
+          <p><span class="label">Solution</span>A trail-planning tool that helps visitors discover potteries, build routes, and make the most of a day or weekend in town.</p>
+          <p><span class="label">Outcome</span>A free community resource that supports working potters while making the region more accessible to first-time visitors.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP 3: Independent practice -->
+    <div class="project-group-header">
+      <div class="project-group-label">Group C</div>
+      <div class="project-group-title">For <em>myself</em> — independent practice</div>
+    </div>
+
+    <div class="project">
+      <div>
+        <div class="project-num">09</div>
+        <div class="project-tag">In Progress</div>
+      </div>
+      <div>
+        <h3 class="project-title"><a href="https://opstride.net/" target="_blank" rel="noopener">OpsStride</a></h3>
+        <div class="project-url">opstride.net</div>
+        <div class="project-body">
+          <p><span class="label">What</span>The shingle I'm slowly building out for independent work — applying the same approach used at SEANC and for family clients to organizations that need a senior communicator who can also ship working software.</p>
+          <p><span class="label">Status</span>Active and growing. The site itself is built the same way as the rest of the work here.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="stack">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">§ 03 — Tools & Stack</div>
+      <h2 class="section-title">How it gets <em>made</em>.</h2>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-col">
+        <h4>AI & Development</h4>
+        <ul>
+          <li>Claude<span>Primary development partner — architecture, code, copy, iteration.</span></li>
+          <li>ChatGPT<span>Secondary, situational use.</span></li>
+          <li>Cursor<span>AI-assisted code editor.</span></li>
+          <li>GitHub<span>Version control and project hosting.</span></li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h4>Hosting & Infrastructure</h4>
+        <ul>
+          <li>Netlify<span>Primary host for most static sites.</span></li>
+          <li>Cloudflare<span>DNS, CDN, edge protection.</span></li>
+          <li>WordPress<span>For content-driven sites including seanc.org.</span></li>
+          <li>Google AppSheet<span>No-code app and database layer for internal tools.</span></li>
+          <li>Formspree<span>Form handling without a backend.</span></li>
+        </ul>
+      </div>
+      <div class="stack-col">
+        <h4>Creative & Communications</h4>
+        <ul>
+          <li>Adobe Creative Suite<span>InDesign, Photoshop, Illustrator, Premiere.</span></li>
+          <li>Adobe Firefly<span>AI image generation.</span></li>
+          <li>Canva (incl. AI)<span>Quick-turn design.</span></li>
+          <li>Meta Ads Manager<span>Targeted campaigns and recruitment.</span></li>
+          <li>Podbean<span>Podcast hosting for The SEANC View.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">§ 04 — Resume</div>
+      <h2 class="section-title">Twenty years, <em>two</em> careers.</h2>
+    </div>
+    <div class="resume-grid">
+      <div class="resume-side">
+        <h4>Media & Comms</h4>
+        <ul>
+          <li>Spokesperson</li>
+          <li>Crisis communications</li>
+          <li>Press relations</li>
+          <li>Editorial design</li>
+          <li>Adobe Creative Suite</li>
+        </ul>
+        <h4>Web & Digital</h4>
+        <ul>
+          <li>WordPress development</li>
+          <li>Content strategy</li>
+          <li>Ad placement</li>
+          <li>Social media</li>
+        </ul>
+        <h4>AI & Emerging Tech</h4>
+        <ul>
+          <li>AI-powered app development (Claude)</li>
+          <li>Prompt engineering</li>
+          <li>AI staff training</li>
+          <li>ChatGPT · Adobe Firefly · Canva AI</li>
+        </ul>
+        <h4>Education</h4>
+        <ul>
+          <li>BA Political Science<br>UNC-Chapel Hill, 2003</li>
+        </ul>
+      </div>
+      <div class="resume-main">
+
+        <div class="role">
+          <div class="role-header">
+            <div class="role-title">Director of Communications</div>
+            <div class="role-dates">2011 — PRESENT</div>
+          </div>
+          <div class="role-org">SEANC — State Employees Association of North Carolina</div>
+          <ul class="role-list">
+            <li><span class="label">AI-built tools</span>Designed and built AI-powered production web applications solo using Claude, replacing vendor work and internal staff hours across communications, member services, and legislative affairs.</li>
+            <li><span class="label">Media wins</span>Reframed statewide coverage of a contested policy debate via a counter-dashboard to the State Auditor's vacancy report — generating coverage in NC Newsline, Salisbury Post, Carolina Journal and others during active budget negotiations.</li>
+            <li><span class="label">Crisis communications</span>Directed communications through a $500,000 embezzlement by a former executive director — managing press inquiries, member messaging, and reputation protection through investigation and resolution.</li>
+            <li><span class="label">Media relations</span>Serve as media contact and primary spokesperson for a 50,000-member statewide association, fielding inquiries from TV, print, and radio outlets across North Carolina.</li>
+            <li><span class="label">Web operations</span>Led full CMS migration from Craft to WordPress for seanc.org, including 50-PDF content audit, redirect strategy, and post-launch review — delivered without outside vendor support.</li>
+            <li><span class="label">Podcast</span>Host and produce <a href="https://seancview.podbean.com/" target="_blank" rel="noopener" style="color:var(--accent-deep);text-decoration:none;border-bottom:1px solid var(--accent);">The SEANC View</a>, the association's weekly podcast — 105 episodes, recently surpassing 10,000 downloads. Booked and interviewed State Treasurer Brad Briner, State Auditor Dave Boliek, House Speaker Destin Hall, OSHR Director Staci Meyer, and other senior state officials.</li>
+            <li><span class="label">Team leadership</span>Lead a team of four across all print, digital, and event communications for the association.</li>
+            <li><span class="label">AI training</span>Designed and delivered AI training curricula for staff, integrating AI tools directly into daily communications workflows.</li>
+          </ul>
+        </div>
+
+        <div class="role">
+          <div class="role-header">
+            <div class="role-title">Reporter & Editor</div>
+            <div class="role-dates">2004 — 2011</div>
+          </div>
+          <div class="role-org">The Sanford Herald</div>
+          <ul class="role-list">
+            <li>Helped guide The Herald to its first-ever first-place in General Excellence in the NC Press Association's annual awards contest; won 34 individual awards.</li>
+            <li>Ran daily newsroom operations; laid out 6–12 pages daily in Adobe InDesign.</li>
+            <li>Advanced from sports reporter through every beat; wrote news, columns, features, and editorials and served on the editorial board.</li>
+          </ul>
+        </div>
+
+        <a href="Jonathan_Owens_Resume_2026_v2.docx" class="resume-download" download>
+          <span>Download Resume</span>
+          <span class="arrow">→</span>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">§ 05 — Contact</div>
+      <h2 class="section-title">Let's <em>talk</em>.</h2>
+    </div>
+    <div class="contact-grid">
+      <p class="contact-lede">
+        Open to senior communications roles where <em>building things</em> is part of the job — not separate from it.
+      </p>
+      <ul class="contact-methods">
+        <li>
+          <a href="mailto:jonbowens@gmail.com">
+            <span>jonbowens@gmail.com</span>
+            <span class="label">Email</span>
+          </a>
+        </li>
+        <li>
+          <a href="tel:9106900401">
+            <span>(910) 690-0401</span>
+            <span class="label">Phone</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://linkedin.com/in/jonbowens" target="_blank" rel="noopener">
+            <span>linkedin.com/in/jonbowens</span>
+            <span class="label">LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://opstride.net/" target="_blank" rel="noopener">
+            <span>opstride.net</span>
+            <span class="label">Independent</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div>© 2026 Jonathan Owens</div>
+    <div class="colophon">Set in Fraunces <span>&</span> Inter Tight <span>·</span> Built solo with Claude</div>
+  </div>
+</footer>
+
+</body>
+</html>
